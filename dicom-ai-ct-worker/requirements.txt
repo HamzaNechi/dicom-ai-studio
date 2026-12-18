@@ -1,0 +1,9 @@
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+numpy==1.24.4
+monai==1.4.0
+nibabel==5.2.1
+itk==5.4.0
+pytorch-ignite==0.4.11
+tensorboard==2.17.0
+fire==0.6.0

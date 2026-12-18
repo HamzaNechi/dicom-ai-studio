@@ -31,7 +31,22 @@ services:
       - ai_model_cache:/models
     restart: unless-stopped
 
+
+  ct-worker:
+    container_name: dicom-ai-ct-worker
+    build:
+      context: ./dicom-ai-ct-worker
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8001"
+    volumes:
+      - ct_model_cache:/models
+    environment:
+      TORCH_HOME: /models/torch
+    restart: unless-stopped
+
 volumes:
   frontend_node_modules:
   frontend_next:
   ai_model_cache:
+  ct_model_cache:

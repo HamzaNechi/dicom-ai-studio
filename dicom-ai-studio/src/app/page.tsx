@@ -2,7 +2,9 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
-import DicomLocalViewer from "./components/DicomLocalViewer";
+import DicomLocalViewer, {
+  type SelectedDicomSeries,
+} from "./components/DicomLocalViewer";
 
 type DicomFile = {
   id: string;
@@ -58,6 +60,8 @@ export default function Home() {
   const [result, setResult] = useState<AIResult | null>(null);
   const [selectedInstance, setSelectedInstance] =
   useState<SelectedDicomInstance | null>(null);
+  const [selectedSeries, setSelectedSeries] =
+  useState<SelectedDicomSeries | null>(null);
 
 
 
@@ -291,6 +295,7 @@ export default function Home() {
               <DicomLocalViewer
                   files={files}
                   selectedInstance={selectedInstance}
+                  onSeriesSelect={setSelectedSeries}
                 />
             </div>
 
