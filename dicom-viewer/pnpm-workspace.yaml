@@ -1,0 +1,13 @@
+packages:
+  - packages/*
+  - tools/dicomweb-mock
+  - site
+
+onlyBuiltDependencies:
+  - esbuild
+
+ignoredBuiltDependencies:
+  - unrs-resolver
+
+overrides:
+  adm-zip: ">=0.6.1"
