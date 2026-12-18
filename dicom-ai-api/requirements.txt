@@ -1,0 +1,9 @@
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+
+numpy<2
+pydicom>=2.3.0
+Pillow>=10.0.0
+scikit-image>=0.22.0
+torchxrayvision==1.5.7
+python-multipart>=0.0.20

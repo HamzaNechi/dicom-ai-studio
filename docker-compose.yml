@@ -1,0 +1,37 @@
+services:
+  frontend:
+    container_name: dicom-ai-frontend
+    build:
+      context: ./dicom-ai-studio
+      dockerfile: Dockerfile
+    ports:
+      - "3003:3003"
+    environment:
+      NEXT_TELEMETRY_DISABLED: "1"
+      NEXT_PUBLIC_API_URL: "http://localhost:8000"
+    volumes:
+      - ./dicom-ai-studio:/app
+      - frontend_node_modules:/app/node_modules
+      - frontend_next:/app/.next
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  api:
+    container_name: dicom-ai-api
+    build:
+      context: ./dicom-ai-api
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      TORCH_HOME: /models/torch
+    volumes:
+      - ./dicom-ai-api:/app
+      - ai_model_cache:/models
+    restart: unless-stopped
+
+volumes:
+  frontend_node_modules:
+  frontend_next:
+  ai_model_cache:
